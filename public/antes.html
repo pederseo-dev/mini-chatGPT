@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mini-GPT · Antes del modelo</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/antes.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <h1 class="logo">mini<span>GPT</span></h1>
+    </div>
+    <div class="antes-opciones">
+      <label>Corpus <select id="corpus"></select></label>
+      <label>Tamaño del vector <select id="dim"><option value="4">4</option><option value="8">8</option></select></label>
+    </div>
+    <div class="acciones">
+      <a class="boton suave" href="glosario.html" target="_blank">Glosario ↗</a>
+      <a class="boton suave" href="index.html">Al modelo →</a>
+    </div>
+  </header>
+
+  <main class="antes">
+    <!-- 1 · Tokenización: corpus → vocabulario → casilleros -->
+    <section class="escena" id="escena-tok">
+      <header class="escena-cab">
+        <div>
+          <p class="escena-num">1 · TOKENIZACIÓN</p>
+          <h2>La computadora no entiende palabras: solo números</h2>
+        </div>
+        <button class="boton grande" data-play="tok">▶ Reproducir</button>
+      </header>
+      <div class="paneles">
+        <div class="panel-a" data-paso="0"><h3>Corpus</h3><small>los textos con los que aprende</small><div id="tok-corpus" class="corpus"></div></div>
+        <div class="panel-a" data-paso="1"><h3>Vocabulario</h3><small>cada palabra distinta y cuántas veces aparece</small><div id="tok-vocab" class="vocab"></div></div>
+        <div class="panel-a" data-paso="2"><h3>Casilleros</h3><small>cada palabra tiene su número (su token)</small><div id="tok-cas" class="casilleros"></div><div id="tok-frase" class="frase"></div></div>
+      </div>
+    </section>
+
+    <!-- 2 · Embedding: casillero → su vector → la matriz -->
+    <section class="escena" id="escena-emb">
+      <header class="escena-cab">
+        <div>
+          <p class="escena-num">2 · EMBEDDING</p>
+          <h2>Un número solo no alcanza para describir una palabra</h2>
+        </div>
+        <button class="boton grande" data-play="emb">▶ Reproducir</button>
+      </header>
+      <div class="paneles paneles-emb">
+        <div class="panel-a" data-paso="0"><h3>Casilleros</h3><small>tocá uno para ver su vector</small><div id="emb-cas" class="casilleros"></div></div>
+        <div class="panel-a" data-paso="1"><h3>Su vector</h3><small id="emb-sub"></small><div id="emb-vec" class="vector-grande"></div></div>
+        <div class="panel-a ancho" data-paso="2"><h3>Matriz de embedding</h3><small id="emb-mat-sub"></small><div id="emb-mat" class="matriz"></div>
+          <p id="emb-cierre" class="cierre">Al principio, estos números son <b>al azar</b>. Son perillas: el entrenamiento las va ajustando hasta que tengan sentido.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/antes.js"></script>
+</body>
+</html>

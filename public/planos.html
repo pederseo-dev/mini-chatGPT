@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mini-GPT · planos</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/planos.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <h1 class="logo">mini<span>GPT</span></h1>
+    </div>
+    <label class="pl-entrada">
+      <span>texto</span>
+      <input id="texto" type="text" autocomplete="off" spellcheck="false">
+    </label>
+    <a class="boton suave" href="index.html">← rayos X</a>
+  </header>
+
+  <div class="pl-arriba">
+    <section class="pl-etapa">
+      <h2>entrada</h2>
+      <div id="entrada-cols" class="pl-columnas"></div>
+    </section>
+  </div>
+
+  <main id="escenario" class="pl-escenario">
+    <div id="mundo" class="pl-mundo"></div>
+    <div class="pl-controles">
+      <button id="vista-general" class="boton suave">vista general</button>
+      <button id="acercar" class="boton suave" aria-label="acercar">+</button>
+      <button id="alejar" class="boton suave" aria-label="alejar">−</button>
+    </div>
+    <div class="pl-ayuda">arrastrá para girar · clic derecho o Shift para correr · rueda para acercar · tocá una placa para verla de frente</div>
+  </main>
+
+  <script type="module" src="js/planos.js"></script>
+</body>
+</html>

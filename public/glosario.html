@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mini-GPT · Glosario</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <style>
+    .glosario { max-width: 1100px; margin: 0 auto; padding: 0 24px 40px; width: 100%; box-sizing: border-box; }
+    .buscar { width: 100%; box-sizing: border-box; font: 18px var(--texto); padding: 10px 16px; border-radius: 14px; border: 3px solid var(--linea); margin-bottom: 18px; }
+    .buscar:focus { outline: none; border-color: var(--violeta); }
+    .indice { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .indice a { font: 600 14px var(--texto); color: var(--tinta); background: var(--blanco); padding: 6px 14px; border-radius: 999px; text-decoration: none; }
+    .grupo { background: var(--blanco); border-radius: 22px; padding: 18px 22px; margin-bottom: 16px; }
+    .grupo h2 { margin: 0 0 4px; font: 800 21px var(--titulo); }
+    .grupo > p { margin: 0 0 12px; color: var(--gris); font-size: 14px; }
+    dl { margin: 0; display: grid; grid-template-columns: minmax(180px, 240px) 1fr; }
+    dt, dd { padding: 9px 0; border-top: 1px solid var(--fondo); margin: 0; }
+    dt { font: 700 16px var(--titulo); padding-right: 16px; }
+    dt small { display: block; font: 600 12px var(--texto); color: var(--violeta); margin-top: 2px; }
+    dd { font-size: 15px; line-height: 1.5; }
+    dd .donde { display: block; font-size: 13px; color: var(--gris); margin-top: 2px; }
+    code { font: 600 13px Consolas, 'Courier New', monospace; background: var(--fondo); border-radius: 6px; padding: 1px 6px; }
+    .oculto { display: none; }
+    .nada { color: var(--gris); text-align: center; padding: 20px; }
+  </style>
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <h1 class="logo">mini<span>GPT</span> · glosario</h1>
+    </div>
+    <div class="acciones">
+      <a class="boton suave" href="index.html">← Rayos X</a>
+    </div>
+  </header>
+
+  <main class="glosario">
+    <input id="buscar" class="buscar" type="search" placeholder="Buscar: perilla, loss, softmax, contexto…" autocomplete="off">
+    <nav class="indice" aria-label="Secciones">
+      <a href="#maquina">La máquina</a>
+      <a href="#pisos">Pisos</a>
+      <a href="#atencion">Atención</a>
+      <a href="#red">Red y Salida</a>
+      <a href="#entrenar">Entrenar</a>
+      <a href="#metricas">Métricas</a>
+      <a href="#config">Configuración</a>
+      <a href="#pantalla">En la pantalla</a>
+    </nav>
+    <p id="nada" class="nada oculto">No hay términos con esa palabra.</p>
+
+    <section class="grupo" id="maquina">
+      <h2>La máquina</h2>
+      <p>Las ideas generales.</p>
+      <dl>
+        <dt>Modelo<small>model · mini-GPT</small></dt>
+        <dd>Un transformer de verdad, chiquito: 284 perillas (con la configuración inicial). Predice cuál es la próxima palabra.</dd>
+        <dt>Perilla<small>parámetro · peso · weight</small></dt>
+        <dd>Un número que el modelo aprende. En el rayos X es una ruedita: la aguja apunta a la izquierda si es negativo, arriba si es 0 y a la derecha si es positivo. El tinte dice el signo (rojo −, violeta +).
+          <span class="donde">Columna izquierda de cada piso.</span></dd>
+        <dt>Piso<small>capa · layer</small></dt>
+        <dd>Una etapa del cálculo. A la izquierda, el modelo (sus perillas); a la derecha, los datos que pasan por ahí.</dd>
+        <dt>Tubo</dt>
+        <dd>Une un piso con el siguiente. Se llena de violeta (↓) cuando bajan los datos y se pone rojo (↑) cuando sube el error.</dd>
+        <dt>Entrenamiento<small>training</small></dt>
+        <dd>El modelo adivina, compara con la respuesta y ajusta sus perillas. Los datos bajan y el error sube.</dd>
+        <dt>Uso<small>inferencia · inference</small></dt>
+        <dd>El modelo ya no cambia: solo calcula la próxima palabra y la agrega al texto.</dd>
+        <dt>Modelo nuevo<small>inicialización</small></dt>
+        <dd>Arranca de cero, con todas las perillas al azar: todavía no sabe nada.</dd>
+        <dt>Vector</dt>
+        <dd>Una tira de números que representa algo (una palabra, lo que sale de un piso). En pantalla, una columna de casillas de color, igual que una columna de perillas.</dd>
+      </dl>
+    </section>
+
+    <section class="grupo" id="pisos">
+      <h2>Pisos (de arriba hacia abajo)</h2>
+      <p>Por dónde pasan los datos.</p>
+      <dl>
+        <dt>Ejemplo</dt>
+        <dd>Una frase del corpus con la última palabra tapada (<code>?</code>): el modelo tiene que adivinarla. Arriba dice cuál ejemplo es (por ejemplo, <code>5 / 37</code>). Al final de la vuelta muestra el Ajustar.
+          <span class="donde">Solo en entrenamiento.</span></dd>
+        <dt>Entrada<small>prompt</small></dt>
+        <dd>El texto que escribís para que el modelo siga. Las palabras que no conoce salen tachadas.
+          <span class="donde">Solo en uso.</span></dd>
+        <dt>Tokens<small>tokenización</small></dt>
+        <dd>Cada palabra se convierte en su número del vocabulario. Si entran más palabras que el contexto, las de más quedan afuera (✕).</dd>
+        <dt>Vocabulario<small>vocab</small></dt>
+        <dd>Todas las palabras distintas que aparecen en el corpus. Cada una tiene su número.</dd>
+        <dt>Embedding</dt>
+        <dd>Cada número de palabra se convierte en un vector: el de la palabra + el de su posición. Perillas: <b>palabras</b> (una columna por palabra del vocabulario) y <b>posición</b> (una columna por lugar en la frase). Las filas son los números del vector.
+          <span class="donde">Por palabra: su token ↓ una caja con su columna de palabra + su columna de posición ↓ sale. Tocá una caja para ver la suma número a número. En las perillas de la izquierda se marcan sus dos columnas.</span></dd>
+        <dt>Posición<small>positional embedding</small></dt>
+        <dd>Un vector por lugar (1ª, 2ª, 3ª… palabra) que se suma para que el modelo sepa el orden. Hay tantas como el contexto.</dd>
+        <dt>Atención<small>self-attention</small></dt>
+        <dd>Cada palabra mira a las anteriores y trae un poco de cada una. Ver la sección Atención.</dd>
+        <dt>Red neuronal<small>feed-forward · MLP</small></dt>
+        <dd>La misma red procesa cada palabra por separado. Ver la sección Red y Salida.</dd>
+        <dt>Salida<small>capa de salida</small></dt>
+        <dd>Da un puntaje a cada palabra del vocabulario y los pasa a probabilidades.</dd>
+        <dt>Tiramos el dado<small>sampling · muestreo</small></dt>
+        <dd>Elige la próxima palabra al azar, pero respetando las probabilidades: la más probable sale más seguido.
+          <span class="donde">Solo en uso.</span></dd>
+        <dt>Error<small>loss</small></dt>
+        <dd>Destapa la respuesta y mide cuánto se equivocó. Ver la sección Entrenar.
+          <span class="donde">Solo en entrenamiento.</span></dd>
+      </dl>
+    </section>
+
+    <section class="grupo" id="atencion">
+      <h2>Atención</h2>
+      <p>Cómo se mezclan las palabras entre sí.</p>
+      <dl>
+        <dt>Q<small>query · pregunta · Wq</small></dt>
+        <dd>Máquina que convierte el vector de cada palabra en «lo que esta palabra busca». Son 16 perillas = 16 hilos: 4 números entran, 4 salen, y cada número que sale es entra × su columna de perillas, sumado.</dd>
+        <dt>K<small>key · clave · Wk</small></dt>
+        <dd>Máquina que convierte cada palabra en «lo que esta palabra ofrece» para ser encontrada.</dd>
+        <dt>V<small>value · valor · Wv</small></dt>
+        <dd>Máquina que convierte cada palabra en «lo que esta palabra aporta» si la miran.</dd>
+        <dt>Las mismas perillas para todas</dt>
+        <dd>Las tres máquinas usan las mismas perillas para cada palabra; por eso cada palabra sale con su resultado, de su color, sin mezclarse.</dd>
+        <dt>Atención por niveles</dt>
+        <dd>Nivel 0, como los otros pisos: cada palabra entra ↓ una sola caja ancha, compartida (adentro, en chiquito, Q K V → el triángulo de la tabla: acá se mezclan las palabras) ↓ sale. Nivel 1 (tocá la caja): por palabra, sus bloquecitos Q, K y V ↓ la tabla compartida (a quién mira cada una y cuánto toma) ↓ su mezcla + entra = después. Nivel 2: tocá un bloque, una casilla o una suma. Las migas de arriba vuelven atrás.</dd>
+        <dt>Lupa de una máquina</dt>
+        <dd>Al tocar un bloque Q, K o V de una palabra: lo que entra a la izquierda, un hilo a cada neurona (círculo N) y de cada N su resultado; cada hilo es una perilla. Tocá una N para ver qué hace: entra × su columna de perillas, sumado; a la izquierda se marca esa columna. Arriba se cambia de bloque o de palabra.</dd>
+        <dt>Puntaje de atención<small>scaled dot-product</small></dt>
+        <dd>Q de una palabra × K de otra, número por número, sumado y dividido por √d (la raíz del tamaño del vector).
+          <span class="donde">Estación «compara Q·K»: tocá una barra.</span></dd>
+        <dt>A quién mira<small>pesos de atención · matriz de atención</small></dt>
+        <dd>La tabla del nivel 0: <b>columnas = el Q de cada palabra</b> (la que mira), <b>filas = el K y el V de cada palabra</b> (la mirada). Cada casilla tiene el % de atención y, debajo, el V de su fila ya multiplicado por ese %. Cada columna suma 100%.
+          <span class="donde">Tocá una casilla para ver la cuenta Q × K → % y el % × V.</span></dd>
+        <dt>Reparte = 100%<small>softmax</small></dt>
+        <dd>Los puntajes se convierten en porcentajes que suman 100%. El puntaje más alto se lleva la porción más grande, pero todas reciben algo.</dd>
+        <dt>Solo mira las anteriores<small>máscara causal</small></dt>
+        <dd>Una palabra no puede mirar las que vienen después: en la tabla, esas casillas (arriba a la derecha) quedan punteadas y vacías.</dd>
+        <dt>Mezcla</dt>
+        <dd>Para cada palabra: el V de cada palabra que mira × su %, todo sumado.
+          <span class="donde">Es la suma de la columna de la tabla: tocala para ver los pedazos sumándose número por número.</span></dd>
+        <dt>antes + mezcla = después<small>conexión residual</small></dt>
+        <dd>Lo que traía del Embedding más lo que juntó mirando a las otras. Lo de «después» es lo que sale del piso y entra a la red.</dd>
+      </dl>
+    </section>
+
+    <section class="grupo" id="red">
+      <h2>Red neuronal y Salida</h2>
+      <dl>
+        <dt>Una copia por palabra</dt>
+        <dd>La misma red (las mismas perillas) procesa cada palabra por separado, en su columna: 1 · entra, 2 · las neuronas, 3 · entra + neuronas = sale. No mezcla palabras: eso ya lo hizo la atención.</dd>
+        <dt>Neurona</dt>
+        <dd>Un círculo N: suma lo que entra × sus perillas + su ajuste, y a su lado queda su resultado. La Red tiene dos capas: la ida (8 neuronas, cada una es una <b>columna</b> en «a neuronas» y su ajuste; con ReLU) y la vuelta (4 neuronas, cada una es una <b>fila</b> en «de vuelta» y su ajuste; sin ReLU: lo que devuelven).
+          <span class="donde">Por niveles: tocá la red chiquita de una palabra para ver sus hilos; tocá una N de la ida o de la vuelta para ver qué hace (y se marcan sus perillas a la izquierda). Las migas de arriba vuelven atrás.</span></dd>
+        <dt>Capa, neurona y pesos<small>layer · neuron · weights</small></dt>
+        <dd>Una capa es una fila de neuronas. Cada neurona tiene <b>un peso (perilla) por cada número del vector que le entra</b>, más un ajuste: multiplica cada número por su peso, suma todo y le suma el ajuste. Por eso la cantidad de pesos no se elige: sale del tamaño del vector que entra. Lo que sí se elige es <b>cuántas neuronas</b> tiene la capa, y eso da el tamaño del vector que sale (el que entra a la capa siguiente).
+          <span class="donde">En este modelo (d = 4, h = 8): Q, K y V son capas de 4 neuronas con 4 pesos cada una (sin ajuste); la ida de la Red, 8 neuronas con 4 pesos + ajuste; la vuelta, 4 neuronas con 8 pesos + ajuste. GPT-2 chico: 768 pesos por neurona en la ida, 3.072 en la vuelta.</span></dd>
+        <dt>Hilos<small>conexiones · pesos</small></dt>
+        <dd>Al abrir una palabra en la Red, cada número que entra se une con un hilo a cada neurona, y cada neurona encendida con los números que devuelve. Cada hilo es una perilla: violeta si es positiva, roja si es negativa, más gruesa cuanto más grande.</dd>
+        <dt>Apagada<small>ReLU</small></dt>
+        <dd>Si la suma de una neurona (más su ajuste, el bias) da 0 o menos, sale 0: el círculo queda gris con borde punteado. Al tocar una neurona se ve el gráfico de la ReLU: el total es un punto que cae en la zona plana (apagada) o sube por la diagonal (pasa tal cual).</dd>
+        <dt>«a neuronas» / «de vuelta»<small>W1 · W2</small></dt>
+        <dd>Las perillas de las conexiones: del vector a las neuronas ocultas, y de las neuronas de vuelta al tamaño del vector.</dd>
+        <dt>Ajuste<small>bias · sesgo · b1 · b2 · bs</small></dt>
+        <dd>Una perilla que se suma al final de la cuenta, sin multiplicar por nada.</dd>
+        <dt>sale = entra + neuronas<small>conexión residual</small></dt>
+        <dd>El renglón 3 de la Red: lo que entró se suma a lo que devuelven las neuronas. Click en un número de «sale» para ver su cuenta.</dd>
+        <dt>Predice / no predice</dt>
+        <dd>Todas las palabras pasan por la red, pero solo la última sigue a la Salida («↓ predice»): es la que adivina la próxima.</dd>
+        <dt>LM head<small>moldes · unembedding · language modeling head · Ws</small></dt>
+        <dd>Una columna de perillas por cada palabra del vocabulario: cada palabra es una neurona. Lo que sale de la red × la columna de esa palabra + su ajuste = su puntaje (los <i>logits</i>); después los puntajes se reparten en el 100%. Está ordenado por el mismo número de token que el Embedding, pero con perillas propias (en GPT-2 es la misma matriz: <i>weight tying</i>).
+          <span class="donde">Salida por niveles: tocá el LM head para ver sus hilos (cada hilo es una perilla); tocá una palabra para ver su cuenta.</span></dd>
+        <dt>Puntaje<small>logit</small></dt>
+        <dd>Un número por palabra del vocabulario: más alto = el modelo la ve más probable. Puede ser negativo.</dd>
+        <dt>Torta<small>probabilidades · softmax</small></dt>
+        <dd>Los puntajes convertidos en porcentajes que suman 100% entre todas las palabras.</dd>
+      </dl>
+    </section>
+
+    <section class="grupo" id="entrenar">
+      <h2>Entrenar: el error que sube</h2>
+      <dl>
+        <dt>Loss<small>error · cross-entropy</small></dt>
+        <dd><code>loss = −log(probabilidad de la correcta)</code>. Si le daba 100% a la correcta, el loss es 0; cuanto menos le daba, más grande.</dd>
+        <dt>Backpropagation<small>retropropagación</small></dt>
+        <dd>El error sube por los mismos pisos (Salida → Red → Atención → Embedding) y reparte la culpa entre todas las perillas.</dd>
+        <dt>Culpa<small>gradiente · gradient</small></dt>
+        <dd>Cuánto y para qué lado tendría que moverse cada perilla para equivocarse menos. Es el anillo rojo alrededor de la perilla: más grueso, más culpa.
+          <span class="donde">Banda roja «↑ El error pasó por acá».</span></dd>
+        <dt>Ajustar<small>descenso por gradiente · SGD</small></dt>
+        <dd><code>perilla nueva = perilla − learning rate × culpa</code>. Todas las perillas se mueven a la vez y las agujas giran. Se ve arriba, en el piso Ejemplo: cuánto subió la respuesta correcta.</dd>
+        <dt>Tope<small>gradient clipping</small></dt>
+        <dd>Si la culpa total es muy grande, se achica hasta el tope para que el paso no sea exagerado. La parte rayada de la barra es lo que se recortó.</dd>
+        <dt>Culpa total<small>grad_norm · norma del gradiente</small></dt>
+        <dd>El tamaño de toda la culpa junta.</dd>
+        <dt>Explotó<small>NaN</small></dt>
+        <dd>Los pasos fueron tan grandes que los números se rompieron: el loss se va a NaN («no es un número»). Pasa con learning rate alto y sin tope.</dd>
+      </dl>
+    </section>
+
+    <section class="grupo" id="metricas">
+      <h2>Métricas del entrenamiento</h2>
+      <p>Panel de resultados y log (por ahora el panel está oculto).</p>
+      <dl>
+        <dt>Epoch</dt>
+        <dd>Una vuelta completa por todos los ejemplos del corpus.</dd>
+        <dt>Step<small>paso</small></dt>
+        <dd>Un ajuste de perillas. Con batch size 1, un step por ejemplo.</dd>
+        <dt>Tokens vistos</dt>
+        <dd>Cuántas palabras leyó el modelo en total.</dd>
+        <dt>Loss del epoch</dt>
+        <dd>El promedio del loss de todos los ejemplos de esa vuelta. La curva de loss lo muestra epoch por epoch: tiene que bajar.</dd>
+        <dt>Perplexity<small>ppl · perplejidad</small></dt>
+        <dd>«Entre cuántas palabras duda». 1 = está seguro; 16 = es como tirar un dado entre 16.</dd>
+        <dt>Accuracy<small>acc · aciertos</small></dt>
+        <dd>En qué porcentaje de ejemplos la palabra más probable era la correcta.</dd>
+        <dt>clip</dt>
+        <dd>En qué porcentaje de pasos el tope recortó la culpa.</dd>
+        <dt>lr</dt>
+        <dd>El learning rate con el que se entrenó.</dd>
+        <dt>ej/s</dt>
+        <dd>Ejemplos por segundo en el automático.</dd>
+        <dt>«El modelo ahora habla así»</dt>
+        <dd>Una frase que el modelo inventa con lo que sabe en este momento.</dd>
+      </dl>
+    </section>
+
+    <section class="grupo" id="config">
+      <h2>Configuración</h2>
+      <p>Las perillas que tocamos nosotros (hiperparámetros). Algunas cambian en vivo; otras necesitan un modelo nuevo.</p>
+      <dl>
+        <dt>Corpus</dt>
+        <dd>Los textos con los que aprende: <code>cavernicola</code>, <code>cavernicola-grande</code> y <code>cavernicola-chat</code> (preguntas y respuestas). «Ver / editar corpus» permite cambiar las frases.
+          <span class="donde">Requiere modelo nuevo.</span></dd>
+        <dt>Embedding<small>tamaño del vector · d</small></dt>
+        <dd>Cuántos números tiene cada vector: 4 u 8. Es la cantidad de filas de las perillas de palabras y de posición.
+          <span class="donde">Requiere modelo nuevo.</span></dd>
+        <dt>Neuronas ocultas<small>h</small></dt>
+        <dd>Cuántas neuronas tiene la red del medio: 8 o 16.
+          <span class="donde">Requiere modelo nuevo.</span></dd>
+        <dt>Contexto<small>ventana de contexto</small></dt>
+        <dd>Cuántas palabras mira como mucho: 4 o 6. Es la cantidad de columnas de las perillas de posición.
+          <span class="donde">Requiere modelo nuevo.</span></dd>
+        <dt>Semilla<small>seed</small></dt>
+        <dd>De dónde salen los números al azar del modelo nuevo. «Probada» arranca siempre igual (y entrena bien); «al azar», cada modelo es distinto y a veces se traba.
+          <span class="donde">Requiere modelo nuevo.</span></dd>
+        <dt>Learning rate<small>tasa de aprendizaje · lr</small></dt>
+        <dd>Qué tan grande es el paso al ajustar. Muy chico: aprende lento. Muy grande: puede explotar.
+          <span class="donde">En vivo.</span></dd>
+        <dt>Tope<small>gradient clipping</small></dt>
+        <dd>Prende o apaga el recorte de la culpa total.
+          <span class="donde">En vivo.</span></dd>
+        <dt>Batch size</dt>
+        <dd>Cuántos ejemplos se juntan antes de ajustar. Acá siempre 1: un ejemplo, un ajuste.</dd>
+        <dt>Máximo de epochs</dt>
+        <dd>El automático para al llegar a esa cantidad de vueltas (o nunca, con «sin límite»).</dd>
+        <dt>Parar si el loss baja de<small>early stopping</small></dt>
+        <dd>El automático para cuando el loss del epoch baja de ese número.</dd>
+        <dt>Velocidad</dt>
+        <dd>Cuántos ejemplos entrena el automático en cada tic: de «Muy lenta» (1) a «Máxima». La máquina siempre muestra el último.</dd>
+      </dl>
+    </section>
+
+    <section class="grupo" id="pantalla">
+      <h2>En la pantalla</h2>
+      <dl>
+        <dt>Modelo · datos · explicación</dt>
+        <dd>Cada piso tiene tres columnas: a la izquierda el <b>modelo</b> (sus perillas), en el medio los <b>datos</b> que pasan (entra ↓ caja ↓ sale), y a la derecha una <b>explicación</b> corta de refuerzo, fija por piso, con los nombres en inglés abajo.
+          <span class="donde">En pantallas angostas, la explicación pasa abajo del piso.</span></dd>
+        <dt>Siguiente paso</dt>
+        <dd>Avanza un piso: los datos caen uno, o el error sube uno.</dd>
+        <dt>Automático</dt>
+        <dd>Corre solo, ejemplo tras ejemplo (entrenamiento) o palabra tras palabra (uso). «Pausa» lo frena.</dd>
+        <dt>Lupa</dt>
+        <dd>Click en una máquina (Q, K, V, Red neuronal, LM head): se abre debajo y muestra la cuenta por dentro.</dd>
+        <dt>Cajita</dt>
+        <dd>Recuadro punteado que se abre con un click, por ejemplo la banda «↑ El error pasó por acá» en los pisos por donde ya pasó el error.</dd>
+        <dt>Cuenta</dt>
+        <dd>Click en un número: aparece de dónde salió (entradas × perillas + ajuste).</dd>
+        <dt>Colores de los números</dt>
+        <dd>Violeta = positivo, rojo = negativo; más fuerte = más grande. Cada palabra tiene además su propio color para seguirla por los pisos.</dd>
+        <dt>Planos</dt>
+        <dd>La vista 3D del modelo (en otra página).</dd>
+      </dl>
+    </section>
+  </main>
+
+  <script>
+    // Buscador: deja solo los términos que contienen lo escrito (en el nombre o en la explicación).
+    const sinTildes = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    document.getElementById('buscar').oninput = (e) => {
+      const q = sinTildes(e.target.value.trim());
+      let total = 0;
+      document.querySelectorAll('.grupo').forEach((g) => {
+        let visibles = 0;
+        g.querySelectorAll('dt').forEach((dt) => {
+          const dd = dt.nextElementSibling;
+          const ok = !q || sinTildes(dt.textContent + ' ' + dd.textContent).includes(q);
+          dt.classList.toggle('oculto', !ok);
+          dd.classList.toggle('oculto', !ok);
+          visibles += ok ? 1 : 0;
+        });
+        g.classList.toggle('oculto', !visibles);
+        total += visibles;
+      });
+      document.getElementById('nada').classList.toggle('oculto', total > 0);
+    };
+  </script>
+</body>
+</html>

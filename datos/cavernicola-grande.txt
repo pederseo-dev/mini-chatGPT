@@ -1,0 +1,44 @@
+# Corpus cavernícola GRANDE · una frase por línea, palabras separadas por espacios.
+# Diseñado para que la palabra que sigue dependa de algo dicho VARIAS palabras antes
+# (así la atención tiene trabajo): después de "buscar" viene carne, fuego, agua o cueva
+# según lo que se dijo antes; después de "ver tigre . yo" viene "correr", y de "ver mamut . yo", "cazar".
+
+# necesidades
+yo tener hambre . yo buscar carne .
+yo tener frío . yo buscar fuego .
+yo tener sed . yo buscar agua .
+yo tener sueño . yo buscar cueva .
+mamut tener hambre . mamut buscar pasto .
+mamut tener sed . mamut buscar agua .
+tigre tener hambre . tigre buscar carne .
+
+# comer, tomar, dormir
+yo comer carne .
+yo comer fruta .
+mamut comer pasto .
+tigre comer carne .
+yo tomar agua .
+mamut tomar agua .
+yo dormir cueva .
+mamut dormir afuera .
+tigre dormir árbol .
+
+# cazar y huir
+yo ver mamut . yo cazar mamut .
+yo ver tigre . yo correr cueva .
+tigre ver yo . tigre cazar yo .
+tigre cazar mamut .
+yo cazar mamut .
+
+# cómo son las cosas
+mamut grande .
+tigre grande .
+fuego caliente .
+sol caliente .
+árbol tener fruta .
+
+# el día
+sol salir . yo cazar mamut .
+lluvia caer . yo buscar cueva .
+noche llegar . yo buscar fuego .
+noche llegar . yo dormir cueva .

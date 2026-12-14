@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mini-GPT · Taller de IA</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <h1 class="logo">mini<span>GPT</span></h1>
+      <nav class="niveles" aria-label="Nivel del modelo">
+        <a href="index.html" class="activo">Tabla</a>
+        <a href="red.html">Red neuronal</a>
+      </nav>
+    </div>
+
+    <nav class="modos" aria-label="Modo">
+      <button id="modo-entrenar" class="modo activo">Entrenamiento</button>
+      <span class="flecha" aria-hidden="true">→</span>
+      <button id="modo-usar" class="modo">Uso</button>
+    </nav>
+
+    <button id="reiniciar" class="boton suave">Modelo nuevo</button>
+  </header>
+
+  <main class="tablero">
+    <!-- Columna 1: datos (entrenamiento) o input (uso) -->
+    <section class="panel">
+      <h2 id="titulo-izq" class="panel-titulo">Datos</h2>
+      <div id="izq" class="panel-cuerpo"></div>
+    </section>
+
+    <!-- Columna 2: el modelo por dentro -->
+    <section class="panel panel-modelo">
+      <h2 class="panel-titulo">Modelo <small>rayos X</small></h2>
+      <div id="tabla" class="tabla"></div>
+      <p id="explicacion" class="explicacion"></p>
+      <div class="controles">
+        <button id="paso" class="boton grande">→ Paso</button>
+        <button id="auto" class="boton grande">▶ Auto</button>
+        <label class="velocidad">
+          Velocidad
+          <input id="velocidad" type="range" min="1" max="10" value="5">
+        </label>
+      </div>
+    </section>
+
+    <!-- Columna 3: resultado del entrenamiento o del chat -->
+    <section class="panel">
+      <h2 id="titulo-der" class="panel-titulo">Resultado</h2>
+      <div id="der" class="panel-cuerpo"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

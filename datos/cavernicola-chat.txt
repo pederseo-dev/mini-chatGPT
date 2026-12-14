@@ -1,0 +1,53 @@
+# Corpus cavernícola CHAT · el corpus grande + diálogos de pregunta y respuesta.
+# "P:" marca la pregunta y "R:" la respuesta. El modelo aprende que después de "R:"
+# viene la respuesta: así "contesta". Para acertar tiene que mirar atrás (atención)
+# hasta el sujeto de la pregunta: mamut → pasto, tigre → carne.
+
+# --- frases (igual que cavernicola-grande) ---
+yo tener hambre . yo buscar carne .
+yo tener frío . yo buscar fuego .
+yo tener sed . yo buscar agua .
+yo tener sueño . yo buscar cueva .
+mamut tener hambre . mamut buscar pasto .
+mamut tener sed . mamut buscar agua .
+tigre tener hambre . tigre buscar carne .
+yo comer carne .
+yo comer fruta .
+mamut comer pasto .
+tigre comer carne .
+yo tomar agua .
+mamut tomar agua .
+yo dormir cueva .
+mamut dormir afuera .
+tigre dormir árbol .
+yo ver mamut . yo cazar mamut .
+yo ver tigre . yo correr cueva .
+tigre ver yo . tigre cazar yo .
+tigre cazar mamut .
+yo cazar mamut .
+mamut grande .
+tigre grande .
+fuego caliente .
+sol caliente .
+árbol tener fruta .
+sol salir . yo cazar mamut .
+lluvia caer . yo buscar cueva .
+noche llegar . yo buscar fuego .
+noche llegar . yo dormir cueva .
+
+# --- diálogos ---
+P: qué comer yo ? R: carne .
+P: qué comer mamut ? R: pasto .
+P: qué comer tigre ? R: carne .
+P: qué tomar mamut ? R: agua .
+P: dónde dormir yo ? R: cueva .
+P: dónde dormir mamut ? R: afuera .
+P: dónde dormir tigre ? R: árbol .
+P: qué buscar yo hambre ? R: carne .
+P: qué buscar yo frío ? R: fuego .
+P: qué buscar yo sed ? R: agua .
+P: quién cazar yo ? R: tigre .
+P: cómo ser mamut ? R: grande .
+P: cómo ser fuego ? R: caliente .
+P: qué hacer yo tigre ? R: correr .
+P: qué hacer yo mamut ? R: cazar .

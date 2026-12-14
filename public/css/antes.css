@@ -1,0 +1,76 @@
+/* «Antes del modelo»: dos escenas (tokenización y embedding), con los colores de la máquina. */
+.antes-opciones { display: flex; gap: 18px; font-size: 14px; color: var(--tinta-suave); }
+.antes-opciones select { margin-left: 6px; font: inherit; padding: 4px 8px; border-radius: 8px; border: 2px solid var(--linea); background: #fff; color: var(--tinta); }
+
+.antes { padding: 0 32px 40px; display: flex; flex-direction: column; gap: 28px; }
+.escena { background: #fff; border: 2px solid var(--linea); border-radius: 20px; padding: 22px 26px 26px; }
+.escena-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 18px; }
+.escena-num { margin: 0; font: 700 14px var(--texto); letter-spacing: 1px; color: var(--rojo); }
+.escena h2 { margin: 4px 0 0; font: 700 26px var(--titulo); }
+
+.paneles { display: grid; grid-template-columns: 1.1fr 0.9fr 1.2fr; gap: 16px; }
+.paneles-emb { grid-template-columns: 1fr 0.8fr; }
+.paneles-emb .ancho { grid-column: 1 / -1; }
+.panel-a { border: 2px solid var(--linea); border-radius: 16px; padding: 14px 16px; background: #faf9fd; min-width: 0; transition: border-color .2s, background .2s; }
+.panel-a.activo { border-color: var(--violeta); background: #f5f2fd; }
+.panel-a h3 { margin: 0; font: 700 18px var(--titulo); }
+.panel-a > small { display: block; color: var(--gris); font-size: 13px; margin-bottom: 10px; }
+
+/* corpus: una frase por línea; la palabra que se está leyendo, resaltada */
+.corpus { font-family: ui-monospace, Consolas, monospace; font-size: 14px; line-height: 1.75; max-height: 380px; overflow: auto; }
+.corpus .linea { transition: opacity .15s; }
+.corpus .linea.oculta { opacity: 0; }
+.corpus span { padding: 1px 3px; border-radius: 4px; }
+.corpus span.leido { color: var(--gris); }
+.corpus span.leyendo { background: var(--amarillo); color: var(--tinta); }
+
+/* vocabulario: palabra y cuántas veces */
+.vocab { display: flex; flex-direction: column; gap: 4px; max-height: 380px; overflow: auto; }
+.voc { display: flex; justify-content: space-between; align-items: center; padding: 3px 10px; border-radius: 8px; background: #fff; border: 1.5px solid var(--linea); font-size: 15px; }
+.voc b { color: var(--rojo); font-size: 14px; }
+.voc.nueva { animation: aparece .25s ease-out; }
+.voc.suma b { animation: late .3s ease-out; }
+.voc.usada { opacity: .5; }
+
+/* casilleros numerados */
+.casilleros { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+.cas { border: 2px solid var(--linea); border-radius: 10px; padding: 3px 4px 8px; background: #fff; text-align: center; min-height: 52px; cursor: default; }
+#emb-cas .cas { cursor: pointer; }
+#emb-cas .cas:hover { border-color: var(--violeta); }
+.cas small { display: block; text-align: left; color: var(--gris); font-size: 12px; }
+.cas span { font-weight: 700; font-size: 14px; }
+.cas.cae span { display: inline-block; animation: cae .35s cubic-bezier(.3, 1.4, .6, 1); }
+.cas.marcado, .cas.sel { border-color: var(--violeta); background: #efedfb; }
+.frase { margin-top: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.frase small { color: var(--gris); font-size: 13px; }
+.frase-fila { display: flex; gap: 8px; }
+.chip { font-weight: 700; padding: 5px 14px; border-radius: 999px; border: 2px solid var(--violeta); color: var(--tinta); background: #fff; min-width: 44px; text-align: center; }
+.chip.numero { background: var(--violeta); color: #fff; animation: late .3s ease-out; }
+
+/* el vector grande de un casillero */
+.vector-grande { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.celda-v { width: 120px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; border: 1.5px solid var(--tinta); }
+.celda-v small { color: var(--tinta-suave); font-size: 11px; }
+.celda-v b { font-size: 16px; }
+.celda-v.entra { animation: aparece .25s ease-out both; }
+
+/* la matriz: una columna por casillero, una fila por número del vector */
+.matriz { display: flex; gap: 3px; overflow-x: auto; padding-bottom: 4px; }
+.col { flex: 1; min-width: 26px; max-width: 64px; display: flex; flex-direction: column; gap: 3px; align-items: center; cursor: pointer; padding: 2px; border-radius: 8px; border: 2px solid transparent; }
+.col:hover, .col.sel { border-color: var(--violeta); }
+.col small { color: var(--gris); font-size: 11px; }
+.col i { display: block; width: 100%; height: 26px; border-radius: 4px; background: #eeedf3; }
+.col i.cae { animation: cae .3s cubic-bezier(.3, 1.4, .6, 1); }
+.cierre { margin: 14px 0 0; font-size: 16px; color: var(--tinta); opacity: 0; transition: opacity .5s; }
+.cierre.visible { opacity: 1; }
+.cierre b { color: var(--rojo); }
+
+@keyframes aparece { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes late { 50% { transform: scale(1.3); } }
+@keyframes cae { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (max-width: 1100px) {
+  .paneles, .paneles-emb { grid-template-columns: 1fr; }
+  .escena-cab { flex-direction: column; align-items: flex-start; }
+  .barra { flex-wrap: wrap; gap: 10px; }
+}

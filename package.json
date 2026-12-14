@@ -1,0 +1,12 @@
+{
+  "name": "mini-chatgpt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo del Taller de IA: un LLM diminuto paso a paso, con rayos X",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

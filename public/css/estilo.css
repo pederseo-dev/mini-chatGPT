@@ -1,0 +1,161 @@
+/* Colores de las slides del Taller de IA */
+:root {
+  --tinta: #28274a;
+  --tinta-suave: #4e4b7c;
+  --gris: #8a88a8;
+  --linea: #cac9da;
+  --fondo: #f1f1f9;
+  --blanco: #ffffff;
+  --rojo: #ed1c24;
+  --violeta: #7964ce;
+  --amarillo: #f6c042;
+  --verde: #7fe0a6;
+  --titulo: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --texto: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--texto);
+}
+
+/* ---------- barra superior ---------- */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+}
+.acciones { display: flex; gap: 10px; }
+.boton:is(a) { text-decoration: none; }
+.logo { margin: 0; font-family: var(--titulo); font-size: 28px; font-weight: 800; }
+.logo span { color: var(--rojo); }
+
+.marca { display: flex; align-items: center; gap: 20px; }
+.niveles { display: flex; gap: 4px; background: var(--blanco); border-radius: 999px; padding: 4px; }
+.niveles a { font: 600 14px var(--texto); color: var(--gris); text-decoration: none; padding: 6px 14px; border-radius: 999px; }
+.niveles a.activo { background: var(--fondo); color: var(--tinta); }
+
+.modos { display: flex; align-items: center; gap: 14px; }
+.flecha { font-size: 32px; color: var(--gris); }
+.modo {
+  font: 700 20px var(--titulo);
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 3px solid var(--linea);
+  background: var(--blanco);
+  color: var(--tinta-suave);
+  cursor: pointer;
+}
+.modo.activo { background: var(--tinta); border-color: var(--tinta); color: var(--blanco); }
+
+/* ---------- botones ---------- */
+.boton {
+  font: 700 16px var(--titulo);
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: 3px solid var(--tinta);
+  background: var(--blanco);
+  color: var(--tinta);
+  cursor: pointer;
+}
+.boton:hover { background: var(--fondo); }
+.boton.grande { font-size: 20px; padding: 12px 26px; }
+.boton.suave { border-color: var(--linea); color: var(--tinta-suave); }
+.boton.encendido { background: var(--tinta); color: var(--blanco); }
+
+/* ---------- las tres columnas ---------- */
+.tablero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  padding: 0 32px 28px;
+}
+.panel {
+  background: var(--blanco);
+  border-radius: 28px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.panel-titulo { margin: 0 0 14px; font: 800 22px var(--titulo); }
+.panel-titulo small { font: 600 14px var(--texto); color: var(--violeta); margin-left: 6px; }
+.panel-cuerpo { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------- datos ---------- */
+.frase { font-size: 19px; line-height: 1.7; }
+.palabra { padding: 1px 4px; border-radius: 6px; transition: background .15s; }
+.palabra.leyendo { background: var(--amarillo); }
+
+/* ---------- tabla (rayos X) ---------- */
+.tabla {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  justify-content: center;
+}
+.tabla .cab { font-size: 13px; color: var(--gris); display: flex; align-items: flex-end; justify-content: center; }
+.tabla .cab.col { writing-mode: vertical-rl; transform: rotate(180deg); align-items: center; justify-content: flex-start; padding-top: 4px; }
+.tabla .cab.fila { justify-content: flex-end; align-items: center; padding-right: 6px; }
+.tabla .cab.punto { font-size: 24px; font-weight: 800; color: var(--tinta); line-height: 0.6; }
+.tabla .cab.activa { color: var(--rojo); font-weight: 700; }
+.celda {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--fondo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blanco);
+  transition: background .2s;
+}
+.celda.toque { outline: 4px solid var(--amarillo); outline-offset: -1px; }
+.celda.fila-activa { box-shadow: inset 0 0 0 2px var(--rojo); }
+
+.explicacion { min-height: 56px; margin: 16px 0 8px; text-align: center; font-size: 18px; color: var(--tinta-suave); }
+
+.controles { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: auto; }
+.velocidad { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gris); }
+
+/* ---------- resultados ---------- */
+.dato { background: var(--fondo); border-radius: 18px; padding: 12px 16px; }
+.dato .etiqueta { font-size: 14px; color: var(--gris); }
+.dato .numero { font: 800 34px var(--titulo); }
+.habla { font-size: 20px; line-height: 1.6; background: var(--fondo); border-radius: 18px; padding: 12px 16px; }
+
+/* ---------- uso ---------- */
+.entrada {
+  width: 100%;
+  min-height: 120px;
+  font: 20px/1.5 var(--texto);
+  color: var(--tinta);
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 3px solid var(--linea);
+  resize: vertical;
+}
+.entrada:focus { outline: none; border-color: var(--violeta); }
+.vocabulario { font-size: 15px; color: var(--gris); line-height: 1.8; }
+.chat { font-size: 22px; line-height: 1.6; }
+.chat .previo { color: var(--gris); }
+.chat .nuevo { color: var(--violeta); font-weight: 700; }
+.candidatas { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.candidata { display: grid; grid-template-columns: 80px 1fr 52px; align-items: center; gap: 10px; font-size: 16px; }
+.candidata .nombre { text-align: right; font-weight: 600; }
+.candidata .riel { height: 18px; border-radius: 9px; background: var(--fondo); overflow: hidden; }
+.candidata .relleno { display: block; height: 100%; border-radius: 9px; background: var(--violeta); }
+.candidata.elegida .relleno { background: var(--verde); }
+.candidata .porc { font-weight: 700; }
+.nota { font-size: 15px; color: var(--gris); margin: 0; }

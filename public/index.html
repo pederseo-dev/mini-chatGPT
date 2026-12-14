@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mini-GPT</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/red.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <h1 class="logo">mini<span>GPT</span></h1>
+    </div>
+
+    <nav class="modos" aria-label="Modo">
+      <button id="modo-entrenar" class="modo activo">Entrenamiento</button>
+      <span class="flecha" aria-hidden="true">→</span>
+      <button id="modo-usar" class="modo">Uso</button>
+    </nav>
+
+    <div class="acciones">
+      <a class="boton suave" href="antes.html">← Antes del modelo</a>
+      <a class="boton suave" href="glosario.html" target="_blank">Glosario ↗</a>
+      <button id="reiniciar" class="boton suave">Modelo nuevo</button>
+    </div>
+  </header>
+
+  <main class="tablero solo-modelo">
+    <section class="panel">
+      <h2 id="titulo-izq" class="panel-titulo">Configuración</h2>
+      <div id="izq" class="panel-cuerpo desplazable"></div>
+    </section>
+
+    <section class="panel panel-modelo">
+      <h2 class="panel-titulo">Modelo <small>rayos X</small></h2>
+      <div id="boca" class="boca"></div>
+      <div id="maquina" class="maquina"></div>
+      <div class="mando">
+        <p id="explicacion" class="explicacion"></p>
+        <div class="controles">
+          <button id="siguiente" class="boton grande">→ Siguiente paso</button>
+          <button id="auto" class="boton grande">▶ Automático</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 id="titulo-der" class="panel-titulo">Resultado</h2>
+      <div id="der" class="panel-cuerpo"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/red-app.js"></script>
+</body>
+</html>

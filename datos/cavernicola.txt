@@ -1,0 +1,12 @@
+# Corpus cavernícola MINI · una frase por línea, palabras separadas por espacios.
+# El punto "." también es una palabra: marca dónde termina la frase.
+yo tener hambre .
+yo buscar carne .
+yo tener frío .
+yo buscar fuego .
+yo cazar mamut .
+mamut grande .
+mamut comer pasto .
+yo comer carne .
+fuego caliente .
+yo dormir cueva .

@@ -1,0 +1,452 @@
+/* Estilos propios de la página de la red neuronal (se suman a estilo.css) */
+
+.desplazable { overflow-y: auto; max-height: calc(100vh - 190px); }
+
+/* ---------- fichas (ejemplo y entrada) ---------- */
+.fichas { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; font-size: 20px; }
+.fichas .a { color: var(--gris); }
+.ficha { background: var(--fondo); border-radius: 10px; padding: 4px 12px; }
+.ficha.respuesta { background: var(--verde); font-weight: 700; }
+.ficha.oculta { background: var(--tinta); color: var(--blanco); }
+.ficha.desconocida { color: var(--gris); text-decoration: line-through; }
+.ficha.nueva { background: #ece8fb; color: var(--violeta); font-weight: 700; }
+
+/* ---------- configuración ---------- */
+.config { display: flex; flex-direction: column; gap: 14px; }
+.grupo { background: var(--fondo); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.grupo h3 { margin: 0; font: 700 16px var(--titulo); }
+.grupo h3 small { font: 500 11px var(--texto); color: var(--gris); margin-left: 4px; }
+.grupo label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--tinta-suave); }
+.grupo label.fila { flex-direction: row; align-items: center; justify-content: space-between; }
+.grupo label small { color: var(--gris); }
+.grupo select, .grupo input[type="range"] { font: 15px var(--texto); padding: 4px 6px; border-radius: 8px; border: 2px solid var(--linea); background: var(--blanco); color: var(--tinta); }
+.grupo input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--violeta); }
+.boton.chico { font-size: 14px; padding: 6px 12px; border-width: 2px; border-radius: 10px; }
+.editor-corpus { min-height: 220px; font: 14px/1.5 Consolas, 'Courier New', monospace; }
+.fila-botones { display: flex; align-items: center; gap: 10px; }
+.resumen { font-size: 14px; color: var(--tinta-suave); padding: 4px 2px; display: flex; flex-direction: column; gap: 8px; }
+.pendiente { background: #fdf2d0; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+
+/* ---------- log de entrenamiento ---------- */
+.log {
+  margin: 0;
+  background: var(--tinta);
+  color: #d9d8ee;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font: 12px/1.5 Consolas, 'Courier New', monospace;
+  max-height: 170px;
+  overflow: auto;
+  white-space: pre;
+}
+.dato .numero small { font: 600 14px var(--texto); color: var(--gris); }
+.dato .etiqueta b { color: var(--tinta); }
+
+/* ---------- la máquina ---------- */
+.boca { display: flex; gap: 10px; margin-bottom: 14px; }
+.boca:empty { display: none; }
+.entrada-linea { flex: 1; font: 20px var(--texto); color: var(--tinta); padding: 10px 16px; border-radius: 14px; border: 3px solid var(--linea); }
+.entrada-linea:focus { outline: none; border-color: var(--violeta); }
+
+.maquina { border: 3px solid var(--tinta); border-radius: 28px; overflow: hidden; background: var(--blanco); }
+.piso { padding: 16px 24px 22px; transition: opacity .3s, background .3s; }
+.piso > header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.piso h3 { margin: 0; font: 700 19px var(--titulo); }
+.piso header small { color: var(--gris); font-size: 14px; }
+.maquina { padding: 14px 0; --col-modelo: 460px; --col-explica: 250px; }
+/* cada piso: a la izquierda el modelo (nombre + perillas), en el medio los datos que pasan, a la derecha la explicación */
+.piso { margin: 0 12px; border: 2px solid var(--linea); border-radius: 18px; padding: 0;
+  display: grid; grid-template-columns: var(--col-modelo) minmax(0, 1fr) var(--col-explica); }
+.piso-modelo { padding: 14px 16px; border-right: 2px solid var(--linea); background: #f7f6fc; border-radius: 16px 0 0 16px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.piso-modelo > header { display: flex; align-items: center; gap: 8px; width: 100%; }
+.piso-modelo .piso-sub { color: var(--gris); font-size: 13px; }
+.piso-modelo .cant-perillas { margin-left: 0; }
+.piso-datos { padding: 14px 20px 18px; min-width: 0; display: flex; flex-direction: column; }
+/* la explicación: frases cortas de refuerzo, fijas por piso, y los nombres en inglés */
+.piso-explica { padding: 14px 16px; border-left: 2px solid var(--linea); font-size: 13px; line-height: 1.55; color: #4e4b7c; }
+.piso-explica ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 6px; }
+.piso-explica .en { display: block; margin-top: 10px; font-size: 12px; color: var(--gris); font-style: italic; }
+.piso.vacio .piso-explica { opacity: .6; }
+.piso-datos .espera { margin: auto; color: var(--linea); font-size: 14px; }
+.piso.vacio .piso-modelo > header { opacity: .6; }
+.piso.actual .piso-modelo { background: #f3effd; }
+.piso.actual.sube .piso-modelo { background: #fbe9e9; }
+.piso .carga { margin-top: 0; }
+.piso.actual { background: #fdf8e6; border-color: var(--violeta); }
+.piso.actual.sube { background: #fdf3f3; border-color: var(--rojo); }
+.carga { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.piso.cae .carga { animation: caer .45s cubic-bezier(.3, 1.4, .6, 1) .25s both; }
+@keyframes caer { from { transform: translateY(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* tubos entre pisos: se llenan cuando bajan los datos; rojos cuando sube el error */
+.tramo { display: grid; grid-template-columns: var(--col-modelo) minmax(0, 1fr) var(--col-explica); margin: 0 12px; }
+.tramo-modelo { justify-self: center; width: 2px; background: var(--linea); }
+.tubo { position: relative; height: 30px; }
+.tubo::before, .tubo i { content: ''; position: absolute; left: 50%; width: 6px; margin-left: -3px; border-radius: 3px; }
+.tubo::before { top: 0; bottom: 0; background: var(--linea); }
+.tubo i { top: 0; height: 0; background: var(--violeta); transition: height .3s ease-in; }
+.tubo.lleno i { height: 100%; }
+.tubo.error i { top: auto; bottom: 0; height: 100%; background: var(--rojo); }
+.tubo b { position: absolute; left: calc(50% + 10px); top: 4px; font-size: 14px; color: var(--gris); }
+.tubo.error b { color: var(--rojo); }
+
+/* las perillas del piso: siempre a la vista (el modelo ya existe) */
+.perillas-piso { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: flex-start; gap: 8px 12px; margin-top: 6px; }
+.grupo-perillas { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.grupo-perillas small { font-size: 11px; color: var(--gris); }
+.grupo-perillas svg { display: block; overflow: visible; }
+.aguja { stroke: var(--tinta); stroke-width: 2; stroke-linecap: round; transition: transform .6s cubic-bezier(.3, 1.3, .6, 1); }
+.que-perillas { font-size: 12px; font-weight: 600; color: var(--rojo); align-self: center; }
+.que-perillas:empty { display: none; }
+
+/* la culpa que deja el error al subir, dentro del mismo piso */
+.culpa-piso { margin-top: 14px; border: 2px dashed #f0b4b4; border-radius: 16px; padding: 8px 14px 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.culpa-piso.abierta { border-color: var(--rojo); background: #fffafa; }
+.culpa-piso .caja-cab b { color: var(--rojo); }
+.culpa-piso .caja-dentro { width: 100%; }
+.ajuste-piso { border-color: var(--violeta) !important; background: #faf8ff !important; }
+.ajuste-piso .caja-cab b { color: var(--violeta); }
+.culpa-piso.sube { animation: subir .45s cubic-bezier(.3, 1.4, .6, 1) both; }
+@keyframes subir { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* botones siempre a mano mientras se baja */
+.mando { position: sticky; bottom: 0; background: var(--blanco); padding: 12px 0 6px; margin-top: 12px; border-top: 2px solid var(--fondo); }
+.mando .explicacion { margin: 0 0 10px; min-height: 0; }
+
+/* error y ajuste */
+.formula { font: 600 22px Consolas, 'Courier New', monospace; background: var(--fondo); border-radius: 14px; padding: 8px 18px; }
+.antes-despues { display: grid; grid-template-columns: auto 300px 48px; gap: 8px 12px; align-items: center; font-size: 15px; }
+.antes-despues > span:nth-child(3n+1) { text-align: right; }
+.antes-despues .riel { height: 18px; border-radius: 9px; background: var(--fondo); overflow: hidden; }
+.antes-despues .relleno { display: block; height: 100%; background: var(--violeta); border-radius: 9px; }
+.antes-despues .relleno.verde { background: var(--verde); }
+
+/* culpa de la salida: barra que sube (verde) o baja (roja) desde el centro */
+.culpas { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 520px; }
+.culpa { display: grid; grid-template-columns: 80px 1fr 110px; gap: 10px; align-items: center; font-size: 16px; }
+.culpa .nombre { text-align: right; font-weight: 600; }
+.riel-doble { position: relative; height: 18px; background: var(--fondo); border-radius: 9px; }
+.riel-doble::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--linea); }
+.riel-doble span { position: absolute; top: 0; bottom: 0; }
+.riel-doble .sube { left: 50%; background: var(--verde); border-radius: 0 9px 9px 0; }
+.riel-doble .baja { right: 50%; background: var(--rojo); border-radius: 9px 0 0 9px; }
+.culpa .que { font-size: 14px; font-weight: 600; color: var(--tinta-suave); }
+
+/* culpa de la atención: tres matrices */
+.matrices { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
+.matriz { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.matriz b { font: 700 16px var(--titulo); }
+.matriz small { color: var(--gris); font-size: 12px; margin-top: -4px; }
+.matriz .grilla { display: grid; gap: 3px; }
+.matriz .num { width: 40px; height: 28px; }
+
+/* columna de tokens */
+.columna { display: flex; flex-direction: column; gap: 6px; }
+.tok { display: grid; grid-template-columns: 90px 40px; align-items: center; gap: 10px; font-size: 18px; }
+.tok .w { background: var(--fondo); border-radius: 10px; padding: 4px 10px; text-align: center; font-weight: 600; }
+.tok .id { color: var(--violeta); font-weight: 700; }
+
+/* filas de números */
+.filas { display: grid; gap: 6px; align-items: center; font-size: 14px; }
+.filas .w { font-weight: 600; text-align: right; padding-right: 4px; }
+.filas .op { color: var(--gris); font-weight: 700; text-align: center; }
+.vec { display: flex; gap: 3px; }
+/* Atención: una columna por palabra, en 4 renglones */
+.att-tabla { display: grid; gap: 10px 8px; align-items: center; justify-items: center; width: 100%; }
+.att-etq-fila { justify-self: end; text-align: right; font-size: 13px; color: var(--gris); line-height: 1.3; }
+.att-ficha { border: 3px solid var(--c); background: var(--blanco); color: var(--tinta); font: 700 17px var(--texto); cursor: pointer; }
+.att-ficha.sel { background: var(--c); color: var(--blanco); }
+.att-celda { display: flex; justify-content: center; width: 100%; min-width: 0; }
+.att-mqs { display: flex; gap: 6px; }
+.att-mq, .att-mez { border: 2px dashed transparent; border-radius: 10px; padding: 3px; }
+.att-mq:hover, .att-mez:hover { border-color: var(--c); }
+.att-mq.sel, .att-mez.sel { border: 2px solid var(--c); background: #faf8ff; }
+.att-mira-c { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; max-width: 220px; }
+.att-mira-c small { font-size: 11px; color: var(--gris); }
+.att-mira { width: 100%; }
+.att-mira span { cursor: pointer; }
+.att-mira span.sel { outline: 3px solid var(--tinta); outline-offset: -3px; }
+.att-suma { display: flex; align-items: center; gap: 4px; }
+.att-suma .op { color: var(--gris); font-weight: 700; font-size: 18px; }
+.att-mira-c.tenue, .att-suma.tenue { opacity: .3; }
+.att-todo { grid-column: 1 / -1; width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+/* Red neuronal: las neuronas de cada palabra, en columna */
+.neu-col { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.neu { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--tinta); padding: 0; cursor: pointer; }
+.neu.apagada { background: #eeedf3; border: 1.5px dashed #b4b2c9; }
+.neu.sel { outline: 3px solid var(--c); outline-offset: 2px; }
+.neu-col.tenue { opacity: .3; }
+.rsal { border-radius: 8px; border: 2px solid transparent; }
+.rsal:hover { border-color: var(--c); }
+.rsal.sel { border-color: var(--c); }
+.predice { font-size: 12px; color: var(--gris); }
+.neu-col.clickeable { cursor: pointer; border-radius: 12px; padding: 4px; border: 2px dashed transparent; }
+.neu-col.clickeable:hover { border-color: var(--c); }
+.pista-zoom { color: var(--gris); font-size: 12px; text-align: center; display: block; margin-top: 6px; }
+/* zoom 1: la palabra abierta con sus hilos; las otras, angostas */
+.red-zoom { display: flex; gap: 10px; align-items: flex-start; width: 100%; }
+.red-angosta { display: flex; flex-direction: column; align-items: center; gap: 6px; opacity: .5; padding: 6px; border-radius: 12px; border: 2px dashed transparent; }
+.red-angosta.clickeable:hover { opacity: 1; border-color: var(--c); }
+.red-abierta { flex: 1; min-width: 0; border: 3px solid var(--c); border-radius: 16px; padding: 10px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.red-abierta-cab { display: flex; align-items: center; gap: 12px; width: 100%; }
+.red-abierta-cab .pista-zoom { margin: 0 0 0 auto; }
+.hilos-red, .neurona-adentro { width: 100%; max-width: 1000px; height: auto; }
+.neurona-dentro { width: 100%; display: flex; justify-content: center; border-top: 2px dashed var(--linea); padding-top: 8px; }
+.no-calc { color: var(--linea); font-size: 22px; }
+
+/* vectores parados, como las columnas de perillas */
+.vec-col { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.vec-col small { font-size: 12px; color: var(--gris); white-space: nowrap; }
+.emb-palabras { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.emb-palabra { display: flex; flex-direction: column; align-items: center; gap: 6px; border: 2px solid var(--c); border-radius: 14px; padding: 6px 8px 8px; }
+.emb-ficha { background: var(--c); color: var(--blanco); font-weight: 700; }
+.emb-suma { display: flex; align-items: center; gap: 4px; }
+.emb-suma .vec-col small { font-size: 11px; }
+.emb-suma .op { color: var(--gris); font-weight: 700; font-size: 18px; }
+.num {
+  width: 40px; height: 30px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; color: var(--tinta);
+}
+.cabeza { font-size: 12px; color: var(--gris); text-align: center; }
+
+/* atención */
+.atencion { display: grid; gap: 4px; font-size: 14px; }
+.atencion .cel { width: 56px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+.atencion .cel.vacia { background: transparent; }
+.atencion .rot { font-weight: 600; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; }
+.atencion .top { font-weight: 600; text-align: center; align-self: end; }
+.atencion .ult { color: var(--rojo); }
+
+/* red neuronal */
+.neuronas { width: 100%; max-width: 1000px; height: auto; }
+
+/* ---------- resultado ---------- */
+.curva { width: 100%; height: 140px; background: var(--fondo); border-radius: 18px; }
+.datos-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.candidata.correcta .relleno { background: var(--verde); }
+
+/* ---------- por ahora: solo el modelo (configuración y resultados ocultos, no borrados) ---------- */
+.tablero.solo-modelo { grid-template-columns: minmax(0, 1fr); padding: 0 12px 16px; }
+.tablero.solo-modelo > .panel-modelo { padding: 16px 14px; border-radius: 22px; }
+.tablero.solo-modelo > .panel:not(.panel-modelo) { display: none; }
+
+/* ---------- una columna por palabra (tokens, embedding y su espejo) ---------- */
+.contador { font-size: 13px; color: var(--gris); margin-right: 6px; }
+.columnas { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+.col-palabra { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 20px; }
+.col-palabra .baja { color: var(--gris); font-size: 16px; }
+.col-palabra .id { color: var(--violeta); font-weight: 800; font-size: 22px; }
+.col-palabra.fuera { opacity: .3; }
+.col-palabra.fuera .id { color: var(--rojo); }
+
+.grilla-palabras { max-width: 100%; overflow-x: auto; padding-bottom: 4px; display: grid; gap: 6px 22px; align-items: center; justify-items: center; font-size: 18px; }
+.grilla-palabras .etq-fila { justify-self: end; }
+.grilla-palabras .op { color: var(--gris); font-weight: 700; line-height: 1; }
+.grilla-palabras.chica .num { width: 26px; height: 24px; font-size: 9px; }
+.etq-fila { font-size: 13px; color: var(--gris); }
+
+/* ---------- cajitas: lo que pasa por dentro de un piso (click para abrir) ---------- */
+.caja { width: 100%; border: 2px dashed var(--linea); border-radius: 16px; padding: 8px 14px 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.caja.abierta { border-color: var(--violeta); }
+.caja-cab {
+  align-self: stretch; display: flex; align-items: baseline; gap: 10px; padding: 2px 0;
+  background: none; border: 0; cursor: pointer; font: inherit; color: var(--tinta); text-align: left;
+}
+.caja-cab b { font: 700 17px var(--titulo); }
+.caja-cab small { color: var(--gris); font-size: 14px; }
+.caja-cab .chev { color: var(--violeta); font-size: 16px; width: 14px; }
+.caja-cab:hover b { color: var(--violeta); }
+.caja-dentro .etq-fila { white-space: nowrap; }
+.caja-dentro { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 100%; }
+.mezcla { font-size: 16px; }
+
+/* atención: las palabras pasan por Pregunta, Clave y Valor; una se despliega por vez */
+.qkv-resumen { width: 100%; max-width: 1000px; height: auto; }
+.qkv-detalle { width: 100%; border: 3px solid var(--violeta); border-radius: 18px; padding: 12px 14px 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.qkv-detalle-svg { width: 100%; height: auto; }
+.qkv-barra { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.palabra-qkv {
+  font: 600 16px var(--texto); color: var(--tinta); cursor: pointer;
+  background: color-mix(in srgb, var(--c) 15%, white); border: 2px solid var(--c); border-radius: 10px; padding: 3px 12px;
+}
+.palabra-qkv.sel { background: var(--c); color: #fff; }
+.qkv-barra .boton { margin-left: 10px; }
+/* la grilla: filas = pregunta de cada palabra, columnas = clave de cada palabra */
+.grilla-att { display: grid; gap: 6px 8px; align-items: center; justify-items: center; max-width: 100%; overflow-x: auto; }
+.att-cab, .att-fila { display: flex; align-items: center; gap: 6px; transition: opacity .2s; }
+.att-cab { flex-direction: column; }
+.att-fila { justify-self: end; }
+.att-etq { font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--tinta); background: color-mix(in srgb, var(--c) 18%, white); border: 1.5px solid var(--c); border-radius: 7px; padding: 1px 8px; }
+.att-etq b { color: var(--c); font-size: 15px; }
+.att-cab.tenue, .att-fila.tenue, .att-flecha.tenue, .att-reparte.tenue { opacity: .35; }
+/* al final de cada fila: la torta de esa palabra (siempre suma 100%) */
+.att-reparte-cab { font-size: 13px; color: var(--gris); font-weight: 600; }
+.att-flecha { color: var(--gris); font-weight: 700; padding: 0 2px; }
+.att-reparte { width: 170px; display: flex; flex-direction: column; align-items: stretch; gap: 2px; transition: opacity .2s; }
+.att-reparte small { font-size: 11px; color: var(--gris); text-align: right; }
+.att-barra { display: flex; height: 24px; border-radius: 7px; overflow: hidden; background: #eee; }
+.att-barra span { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; white-space: nowrap; }
+.grilla-att.chica .att-reparte { width: 120px; }
+.att-cel { width: 100%; min-width: 90px; height: 54px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.att-cel b { font-size: 16px; }
+.att-cel small { font-size: 11px; color: var(--tinta-suave); }
+.att-cel.vacia { border: 2px dashed var(--linea); background: transparent; }
+.grilla-att.chica .num { width: 24px; height: 22px; font-size: 9px; }
+.cuenta-att { width: 100%; height: auto; background: var(--fondo); border-radius: 16px; }
+.qkv-flecha { text-align: center; color: var(--gris); font-size: 15px; font-weight: 600; }
+
+/* el camino del Valor: baja pegado al borde derecho (rodea la grilla) y entra por el costado a la Mezcla */
+.att-v { width: 100%; max-width: 1000px; display: flex; flex-direction: column; align-items: center; }
+.att-v > .qkv-resumen { display: block; }
+.att-flujo { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 22px 0 0; box-sizing: border-box; }
+.att-flujo::after { content: ''; position: absolute; top: 0; right: 0; bottom: 26px; border-right: 3px solid var(--cv); }
+.mezcla-fila { align-self: stretch; height: 52px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-right: -22px; }
+.mezcla-caja { font-size: 17px; font-weight: 600; color: var(--tinta); background: #fdf1d6; border: 2px solid #d9a63a; border-radius: 12px; padding: 10px 22px; }
+.etq-mezcla { color: #a87412; font-weight: 700; }
+.mezcla-caja.abierta { border-color: var(--violeta); border-width: 3px; }
+.mezcla-entra { position: relative; height: 0; border-top: 3px solid var(--cv); margin-left: 6px; }
+.mezcla-entra::before { content: ''; position: absolute; left: -6px; top: -8.5px; border: 7px solid transparent; border-right: 10px solid var(--cv); border-left: 0; }
+
+/* perillas: lo que se puede clickear para ver su cuenta */
+.clickeable { cursor: pointer; }
+.clickeable.sel { outline: 3px solid var(--violeta); outline-offset: 2px; border-radius: 7px; }
+g.clickeable:hover rect, g.clickeable:hover circle { stroke: var(--violeta); stroke-width: 3; }
+.cuenta { font: 600 15px Consolas, 'Courier New', monospace; background: var(--fondo); border-radius: 12px; padding: 8px 14px; text-align: center; line-height: 1.8; max-width: 100%; }
+.cuenta .que-cuenta { font: 600 14px var(--texto); color: var(--tinta-suave); margin-right: 4px; }
+.cuenta .term { white-space: nowrap; }
+.cuenta .term.cero { opacity: .35; }
+.cuenta .term.ajuste { color: var(--violeta); }
+.cuenta .term.residual { color: var(--tinta-suave); }
+.cuenta b { font-size: 17px; }
+.cant-perillas { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--violeta); background: #ece8fb; border-radius: 10px; padding: 2px 10px; }
+.mezcla .op { color: var(--gris); font-weight: 600; }
+.sale { display: flex; align-items: center; gap: 12px; }
+.moldes { display: grid; grid-template-columns: auto auto auto auto auto auto; gap: 6px 10px; align-items: center; justify-items: center; font-size: 16px; }
+.moldes .nombre { justify-self: end; font-weight: 600; }
+.moldes .op { color: var(--gris); font-weight: 700; }
+.moldes.chica .num { width: 26px; height: 24px; font-size: 9px; }
+
+/* ---------- ajustar: la culpa total contra el tope ---------- */
+.tope { display: grid; grid-template-columns: auto 360px 48px; gap: 12px; align-items: center; font-size: 15px; }
+.riel-tope { position: relative; height: 22px; border-radius: 11px; background: var(--fondo); }
+.riel-tope .relleno { position: absolute; left: 0; top: 0; bottom: 0; background: var(--violeta); border-radius: 11px 0 0 11px; }
+.riel-tope .recorte {
+  position: absolute; top: 0; bottom: 0; border-radius: 0 11px 11px 0;
+  background: repeating-linear-gradient(45deg, rgba(237, 28, 36, .5) 0 6px, transparent 6px 11px);
+}
+.riel-tope .marca { position: absolute; top: -6px; bottom: -6px; width: 3px; background: var(--tinta); }
+.riel-tope .marca small { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--tinta); }
+
+/* pistas: el «?» del encabezado de un piso (por ahora solo Atención) */
+
+/* Salida: la torta del vocabulario (el 100% repartido entre todas las palabras) */
+.torta-vocab { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 4px; }
+.torta-vocab small { font-size: 13px; color: var(--gris); font-weight: 600; }
+.torta-vocab .att-barra { height: 30px; }
+.torta-vocab .att-barra span { font-size: 12px; }
+/* Red neuronal por niveles: migas + columnas entra ↓ red chiquita ↓ sale */
+.migas { display: flex; align-items: center; gap: 6px; width: 100%; margin-bottom: 10px; font-size: 14px; }
+.miga { border: none; background: none; padding: 2px 4px; font: inherit; color: var(--violeta, #7964ce); text-decoration: underline; cursor: pointer; }
+.miga[style*="--c"] { color: var(--c); }
+.miga:disabled { text-decoration: none; cursor: default; color: var(--tinta); font-weight: 700; }
+.miga-sep { color: var(--gris); }
+.red-palabras { display: flex; justify-content: space-around; gap: 10px; width: 100%; }
+.red-palabra { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.flecha-baja { color: var(--gris); font-size: 14px; line-height: 1; }
+.mini-red { background: #fff; border: 2px dashed transparent; border-radius: 12px; padding: 6px; cursor: pointer; }
+.mini-red:hover { border-color: var(--c); }
+.mini-red svg { display: block; }
+.red-abierta { width: 100%; box-sizing: border-box; }
+.red-abierta > .neurona-dentro { border-top: none; padding-top: 0; }
+/* Atención por niveles */
+.att-mini { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; min-width: 120px; }
+.att-mini .att-barra { width: 100%; }
+.mirada-att, .red-abierta .cuenta-att { width: 100%; height: auto; }
+.att-reparto { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.red-abierta .qkv-detalle { width: 100%; }
+/* Atención: estaciones del camino */
+.estaciones { display: flex; align-items: stretch; gap: 6px; width: 100%; justify-content: center; }
+.estacion { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; border-radius: 14px; border: 2px solid var(--linea); background: #fff; font: inherit; color: var(--tinta); }
+button.estacion { cursor: pointer; border-style: dashed; border-color: #b4b2c9; }
+button.estacion:hover { border-color: var(--c); border-style: solid; }
+.estacion small { color: var(--gris); font-size: 11px; max-width: 150px; text-align: center; }
+.estacion.quieta { border-color: transparent; background: none; }
+.est-flecha { align-self: center; color: var(--gris); font-size: 20px; }
+.est-qkv { display: flex; gap: 8px; }
+.est-perillas { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; }
+.qkv-cab { display: flex; justify-content: space-between; width: 100%; gap: 10px; flex-wrap: wrap; }
+.qkv-tabs { display: flex; gap: 6px; }
+.qkv-tab.sel { background: var(--tinta); color: #fff; }
+.qkv-tab small { opacity: .7; font-weight: 400; }
+.hilos-qkv { width: 100%; max-width: 720px; height: auto; }
+.softmax-att { width: 100%; max-width: 820px; height: auto; }
+.toma-att { width: 100%; height: auto; }
+/* Salida por niveles */
+.sal-general { display: flex; gap: 40px; align-items: flex-start; justify-content: center; width: 100%; }
+.sal-probs { flex: 1; max-width: 480px; display: flex; flex-direction: column; gap: 6px; }
+.sal-elegida { font-weight: 700; color: var(--violeta, #7964ce); font-size: 16px; }
+.hilos-sal { width: 100%; max-width: 980px; height: auto; }
+/* Atención general: Q K V ancha (una sola máquina) y, por palabra, compara y mezcla */
+.att-general { display: grid; gap: 6px 10px; width: 100%; justify-items: center; }
+.att-general .att-celda { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.att-qkv-ancha { grid-column: 1 / -1; width: 100%; display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+  padding: 10px; border-radius: 14px; border: 2px dashed #b4b2c9; background: #fff; cursor: pointer; font: inherit; color: var(--tinta); }
+.att-qkv-ancha:hover { border-color: #7964ce; border-style: solid; }
+.att-qkv-ancha small { color: var(--gris); flex-basis: 100%; text-align: center; }
+/* Atención nivel 0: la caja compartida, con Q K V → el triángulo de la tabla en chiquito */
+.att-letras { display: flex; gap: 4px; }
+.att-letras b { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #4e4b7c; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.att-tri { display: grid; gap: 3px; width: min(40%, 150px); }
+.att-tri i { display: block; aspect-ratio: 1; border-radius: 4px; }
+.att-tri i.vacia { border: 1px dashed #b4b2c9; }
+/* Atención nivel 1: bloques Q K V por palabra y la tabla compartida (columnas Q, filas K y V) */
+.att-general { align-items: center; }
+.att-tab-etq { justify-self: end; text-align: right; font-size: 12px; color: var(--gris); font-weight: 700; white-space: nowrap; }
+.att-tab-etq small { font-weight: 400; }
+.att-tab-q { font-size: 12px; font-weight: 700; }
+.att-bloques { display: flex; gap: 2px; width: 100%; max-width: 200px; justify-content: center; }
+.att-bloque { padding: 2px; flex: 1; min-width: 0; max-width: 66px; }
+.att-bloque svg { width: 100%; height: auto; }
+.att-cas { width: 100%; max-width: 150px; min-height: 52px; box-sizing: border-box; border-radius: 10px; border: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) var(--p), #fff); display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 4px; cursor: pointer; font: inherit; color: var(--tinta); }
+.att-cas:hover { outline: 2px solid var(--c); outline-offset: 1px; }
+.att-cas b { font-size: 14px; }
+.att-cas-v { font-size: 10px; line-height: 1.3; font-variant-numeric: tabular-nums; color: #4e4b7c; }
+.att-cas.vacia { border: 1.5px dashed #b4b2c9; background: none; color: #b4b2c9; justify-content: center; cursor: default; }
+.att-suma { border-top: 2px solid #4e4b7c; border-radius: 0 0 12px 12px; }
+/* nivel 0: la tabla compartida, una caja ancha con una columna por palabra (% y la mezcla abajo) */
+.att-tabla-ancha { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 2px dashed #b4b2c9;
+  border-radius: 14px; background: #fff; padding: 8px; cursor: pointer; font: inherit; color: var(--gris); }
+.att-tabla-ancha:hover { border-color: #7964ce; }
+.att-tabla-ancha small { font-size: 11px; }
+.att-tabla-ancha .att-tri { width: 84px; }
+.att-tri i.att-tri-mez { aspect-ratio: auto; width: 100%; background: #ed1c24; opacity: .55; height: 6px; border-radius: 3px; margin-top: 2px; }
+/* el ícono Q K V de cada palabra (despliega sus 3 redes) y lo que se abre debajo, a todo el ancho */
+.att-icono { border: 2px solid var(--c); background: #faf9fd; width: 100%; max-width: 210px; }
+.att-icono.sel { background: color-mix(in srgb, var(--c) 14%, #fff); border-style: solid; }
+.att-despliegue { width: 100%; border: 2px solid var(--c); border-radius: 14px; padding: 10px 12px; margin: 4px 0;
+  background: #fff; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.att-red-qkv { width: 100%; max-width: 680px; border-bottom: 1px dashed var(--linea); padding-bottom: 6px; }
+.att-red-qkv:last-of-type { border-bottom: none; }
+.att-red-qkv svg { width: 100%; height: auto; display: block; }
+.att-cuenta { margin: 4px 0 8px; }
+.att-cas.sel, .att-suma.sel { outline: 3px solid var(--c); outline-offset: 2px; }
+.att-mez-etq { color: var(--rojo); font-size: 13px; }
+.att-por-v { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+.att-por-v .op { color: var(--gris); font-weight: 700; }
+.att-est-mini { width: 100%; max-width: 170px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.att-est-mini .att-barra { width: 100%; }
+/* Embedding general: la caja de las dos columnas de perillas */
+.emb-caja { display: flex; align-items: center; gap: 6px; }
+
+/* pantalla angosta: la explicación pasa abajo, a lo ancho */
+@media (max-width: 1200px) {
+  .piso, .tramo { grid-template-columns: var(--col-modelo) minmax(0, 1fr); }
+  .piso-explica { grid-column: 1 / -1; border-left: none; border-top: 2px solid var(--linea); }
+  .tramo-explica { display: none; }
+  .piso-modelo { border-radius: 16px 0 0 0; }
+}

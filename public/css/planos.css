@@ -1,0 +1,91 @@
+/* Vista "planos": la máquina de izquierda a derecha. */
+.pl-entrada { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 520px; margin: 0 24px; }
+.pl-entrada span { font: 700 14px var(--titulo); color: var(--gris); }
+.pl-entrada input {
+  flex: 1; font: 600 18px var(--texto); color: var(--tinta);
+  border: 3px solid var(--linea); border-radius: 12px; padding: 8px 14px; background: var(--blanco);
+}
+.pl-entrada input:focus { outline: none; border-color: var(--violeta); }
+
+/* Arriba: la entrada. */
+.pl-arriba { display: flex; align-items: flex-start; gap: 24px; padding: 0 32px; }
+.pl-etapa { background: var(--blanco); border-radius: 18px; padding: 16px 22px 22px; flex: none; }
+.pl-etapa h2 { margin: 0 0 14px; font: 700 15px var(--titulo); color: var(--gris); }
+
+/* Una columna vertical por palabra. */
+.pl-columnas { display: flex; gap: 18px; }
+.pl-col { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px; }
+.pl-palabra {
+  font: 700 18px var(--titulo); color: var(--c);
+  border: 2px solid var(--c); border-radius: 10px; padding: 4px 10px; background: var(--blanco);
+}
+.pl-baja { color: var(--gris); font-size: 16px; line-height: 1; }
+.pl-id { font: 700 20px var(--texto); color: var(--tinta); }
+.pl-vec {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 8px; font: 600 15px var(--texto); color: var(--tinta);
+  border-left: 3px solid var(--c); border-right: 3px solid var(--c); border-radius: 8px;
+}
+.pl-col.desconocida { opacity: .5; }
+.pl-col small { font-size: 12px; color: var(--gris); max-width: 80px; text-align: center; }
+
+/* El escenario 3D: la máquina se gira arrastrando. */
+.pl-escenario {
+  position: relative; height: max(520px, calc(100vh - 120px)); margin: 18px 32px 32px; border-radius: 22px; background: var(--blanco);
+  perspective: 1500px; overflow: hidden; cursor: grab; user-select: none; touch-action: none;
+}
+.pl-escenario.arrastrando { cursor: grabbing; }
+.pl-mundo { position: absolute; left: 50%; top: 40%; transform-style: preserve-3d; }
+.pl-controles {
+  position: absolute; left: 18px; bottom: 16px; z-index: 5; display: flex; gap: 14px; align-items: center;
+  font: 600 13px var(--texto); color: var(--tinta-suave);
+}
+.pl-controles label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
+.pl-ayuda { position: absolute; right: 20px; bottom: 18px; font: 600 13px var(--texto); color: var(--gris); }
+
+/* El piso de la máquina: un riel donde se apoyan las placas. */
+.pl-piso {
+  position: absolute; transform: translateY(230px) rotateX(90deg);
+  background: repeating-linear-gradient(0deg, #e4e3f1 0 2px, transparent 2px 95px), #f6f6fc;
+  border: 2px solid var(--linea); border-radius: 14px; pointer-events: none;
+}
+
+/* Cada placa: una tabla de perillas, cruda: siempre con sus números. */
+.pl-placa {
+  position: absolute; background: rgba(255, 255, 255, .95); border: 2px solid #b9b7d3; border-radius: 10px;
+  padding: 8px 10px; transition: transform .25s ease-out, opacity .2s; cursor: pointer;
+}
+.pl-placa:hover { border-color: var(--violeta); }
+.pl-placa.afuera { border-color: var(--violeta); }
+.apagada { opacity: .15; }
+.pl-placa-tit { font: 700 13px var(--titulo); color: var(--tinta-suave); margin-bottom: 6px; white-space: nowrap; }
+.pl-placa-tit small { font: 600 11px var(--texto); color: var(--gris); margin-left: 6px; }
+.pl-pcols { display: flex; gap: 2px; }
+.pl-pcol { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 1px 2px; border-radius: 4px; }
+.pl-pcol.usada { outline: 2px solid var(--c); }
+.pl-num { display: block; font: 600 11px/15px var(--texto); min-width: 32px; text-align: center; }
+.pl-pcol em {
+  font: 600 10px var(--texto); font-style: normal; color: var(--tinta-suave);
+  writing-mode: vertical-rl; transform: rotate(180deg); margin-top: 2px;
+}
+
+/* Matrices de neuronas: un carril (columna) por palabra, con el color de la palabra. */
+.pl-matriz { position: absolute; display: flex; gap: 6px; transition: opacity .2s; pointer-events: none; }
+.pl-carril { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px; border-radius: 14px; border: 1.5px solid var(--c); background: rgba(255,255,255,.6); }
+.pl-nodo { display: grid; place-items: center; width: 38px; height: 22px; border-radius: 11px; background: #fff; border: 1.5px solid #b9b7d3; }
+.pl-nodo .pl-num { min-width: 0; font-size: 10px; }
+.pl-nodos-etq { position: absolute; bottom: 100%; left: 0; margin-bottom: 4px; font: 600 11px var(--texto); color: var(--gris); white-space: nowrap; }
+
+/* Placas de datos (se calculan ahora, no son perillas): borde punteado. */
+.pl-placa.datos { border-style: dashed; border-color: #d8a28c; }
+.pl-rotulos .pl-num { color: var(--tinta-suave); text-align: right; min-width: 0; padding-right: 4px; }
+.pl-vacio { color: var(--linea); }
+
+/* La entrada: tocar una palabra elige su carril (se dibujan sus hilos). */
+.pl-col[data-carril] { cursor: pointer; border-radius: 10px; padding: 4px; }
+.pl-col.elegida { background: var(--fondo); outline: 2px solid var(--c); }
+
+/* Los hilos: cada tramo es una rayita girada en 3D. */
+.pl-hilos { position: absolute; left: 0; top: 0; transform-style: preserve-3d; pointer-events: none; transition: opacity .2s; }
+.pl-hilo { position: absolute; left: 0; top: 0; transform-origin: 0 50%; background: var(--hc); }
+.pl-hilo.punteado { background: repeating-linear-gradient(90deg, var(--hc) 0 6px, transparent 6px 11px); }
